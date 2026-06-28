@@ -90,9 +90,9 @@ public class FraudAnalyticsDemo {
         LOGGER.info("Column {}", result.getKeyColumn());
         LOGGER.info("Total records: {}", result.getTotalRecords());
         LOGGER.info("Unique Keys: {}", result.getUniqueKeys());
-        LOGGER.info("Average frequency: {:.2f}%", result.getAvgFrequency());
+        LOGGER.info("Average frequency: {}%", result.getAvgFrequency());
         LOGGER.info("Max frequency: {}", result.getMaxFrequency());
-        LOGGER.info("Coeffienct of variation: {:.2f}",result.getCoefficientOfVariation());
+        LOGGER.info("Coeffienct of variation: {}",result.getCoefficientOfVariation());
         LOGGER.info("Skew severity: {} - {}", result.getSeverity(), result.getSeverity().getDesc());
 
         if(result.hasSkew()){
@@ -101,7 +101,7 @@ public class FraudAnalyticsDemo {
             int count = 0;
             for(SkewDetector.SkewedKey key : result.getSkewedKeys()){
                 if(count++ > 5) break;
-                LOGGER.info(" {} -{} transactions ({:.2f}x average, {:.2f}% of total",
+                LOGGER.info(" {} -{} transactions ({}x average, {:.2f}% of total",
                         key.getKey(), key.getFrequency(), key.getSkewRatio(), key.getPercentageOfTotal());
             }
         }
@@ -162,7 +162,7 @@ public class FraudAnalyticsDemo {
         LOGGER.info("Query: {}", comparison.getQueryName());
         LOGGER.info("TIME WITHOUT AQE: {}ms", comparison.getTimeWithoutAQE());
         LOGGER.info("TIME WITH AQE: {}ms", comparison.getTimeWithAQE());
-        LOGGER.info("Improvement: {:.2f}%", comparison.getImprovementPercent());
+        LOGGER.info("Improvement: {}%", comparison.getImprovementPercent());
 
 
     }

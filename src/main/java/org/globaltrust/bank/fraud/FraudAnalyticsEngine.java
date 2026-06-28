@@ -253,7 +253,7 @@ public class FraudAnalyticsEngine implements Serializable {
         LOGGER.info("AQE Comparison Results: ");
         LOGGER.info(" Without AQE: {}ms", timeWithoutAQE);
         LOGGER.info(" With AQE: {}ms", timeWithAQE);
-        LOGGER.info(" Improvement: {:.2f}%", improvementPercent);
+        LOGGER.info(" Improvement: {}%", improvementPercent);
 
         return new AQEComparisonResult(testQuery, timeWithoutAQE, timeWithAQE, improvementPercent,
                 planWithoutAQE, planWithAQE, aqeManager.explainAQEBenefits());

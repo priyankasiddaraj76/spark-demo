@@ -51,7 +51,7 @@ public class SkewDetector implements Serializable {
         long uniqueKeys = keyFrequencies.count();
         double avgFrequency = (double) totalRecords/uniqueKeys;
 
-        LOGGER.info("Total Records: {}, UJnique Keys: {}, Average frequency: {:.2f}",
+        LOGGER.info("Total Records: {}, UJnique Keys: {}, Average frequency: {}",
                 totalRecords, uniqueKeys, avgFrequency);
 
 //        Step2: Calculate Statistics
@@ -148,9 +148,9 @@ public class SkewDetector implements Serializable {
         LOGGER.info("Total Records: {}", result.getTotalRecords());
         LOGGER.info("Unique keys: {}", result.getUniqueKeys());
         LOGGER.info("Frequency range: {} - {}", result.getMinFrequency(), result.getMaxFrequency());
-        LOGGER.info("Avg freqeuncy: {:.2f}", result.getAvgFrequency());
-        LOGGER.info("Std deviation: {:.2f}", result.getStdDeviation());
-        LOGGER.info("Coefficient of Variation: {:.2f}%", result.getCoefficientOfVariation());
+        LOGGER.info("Avg freqeuncy: {}", result.getAvgFrequency());
+        LOGGER.info("Std deviation: {}", result.getStdDeviation());
+        LOGGER.info("Coefficient of Variation: {}%", result.getCoefficientOfVariation());
         LOGGER.info("Skew severity: {}", result.getSeverity());
         LOGGER.info("Skewed keys found: {}", result.getSkewedKeys().size());
 
@@ -159,7 +159,7 @@ public class SkewDetector implements Serializable {
             int count = 0;
             for(SkewedKey key : result.getSkewedKeys()){
                 if(count++ >=5) break;
-                LOGGER.info(" {} - Frequency: {}, Skew ratio: {:.2f}x, % of Total: {:.2f}%",
+                LOGGER.info(" {} - Frequency: {}, Skew ratio: {}x, % of Total: {}%",
                         key.getKey(), key.getFrequency(), key.getSkewRatio(), key.getPercentageOfTotal());
             }
         }
